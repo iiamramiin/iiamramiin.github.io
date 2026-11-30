@@ -22,7 +22,7 @@
       <nav>
         <a href="#now">Now</a>
         <a href="#interests">Interests</a>
-        <a href="#rtlgym">rtlgym</a>
+        <a href="#rtlgym">RTLGym</a>
         <a href="#expertise">Expertise</a>
         <a href="#background">Background</a>
       </nav>
@@ -63,7 +63,7 @@
           </div>
           <div class="now-item">
             <h3>Testing how well models write RTL</h3>
-            <p>On my own time I build <a href="#rtlgym">rtlgym</a>, an environment where language models write SystemVerilog and get graded the way a hardware team would grade it.</p>
+            <p>On my own time I build <a href="#rtlgym">RTLGym</a>, an environment where language models write SystemVerilog and get graded the way a hardware team would grade it.</p>
           </div>
         </div>
       </section>
@@ -77,8 +77,8 @@
       </section>
 
       <section id="rtlgym">
-        <h2>rtlgym</h2>
-        <p>An open-source environment for evaluating language models that write hardware, built so it can also serve as a reinforcement-learning environment. A model gets a spec, writes a SystemVerilog design, and can revise it after seeing the tools' feedback. The 18 tasks range from an ALU and a FIFO to a 5-port network-on-chip router, an AXI4 burst slave, and a dual-clock FIFO.</p>
+        <h2>RTLGym</h2>
+        <p>An open-source environment for evaluating language models that write hardware, built so it can also serve as a reinforcement-learning environment. A model gets a spec, writes a SystemVerilog design, and can revise it after seeing the tools' feedback. It has 32 tasks: 18 design tasks, from an ALU and a FIFO to a 5-port network-on-chip router, an AXI4 burst slave, and a dual-clock FIFO; 8 tasks that repair buggy RTL; and 6 that write checkers to catch planted bugs.</p>
         <div class="pipe" role="group" aria-label="Grading steps: compile, then lint, hidden tests, formal equivalence, and synthesis in parallel">
           <span>compile</span><i></i><div class="par"><span>lint</span><span>hidden tests</span><span>formal equivalence</span><span>synthesis</span></div>
         </div>
@@ -86,7 +86,7 @@
         <div class="result">
           <div class="figure"><span class="num">17<small>/19</small></span><span class="cap">failed first attempts fixed with tool feedback</span></div>
           <div class="figure"><span class="num">8<small>/19</small></span><span class="cap">fixed by simply retrying</span></div>
-          <p class="result-note">From 162 paired episodes with Claude Sonnet 5.5 and Haiku 5.5, November 2026. Feedback won 10 of the 11 cases where the two approaches disagreed, all on the router. The first runs also exposed toolchain problems, such as a parser that rejected valid code, which I fixed before trusting the numbers.</p>
+          <p class="result-note">From 162 paired episodes with Claude Sonnet 5.5 and Haiku 5.5, November 2026. Feedback won 10 of the 11 cases where the two approaches disagreed, all on the router. Before trusting any of this, I audited the grader itself. In the first run, 14 of the 16 rejected first attempts were blocked by a synthesis parser on code that the simulator and linter accepted. In all, I found and fixed eight classes of grader problems.</p>
         </div>
         <p><a class="button" href="https://github.com/iiamramiin/rtlgym">View on GitHub</a></p>
       </section>
