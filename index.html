@@ -70,7 +70,7 @@
 
       <section id="interests">
         <h2>Interests</h2>
-        <p><strong>AI for chip design.</strong> Language models can write Verilog that compiles and passes a few tests, yet is still wrong. I'm interested in how we measure that gap honestly. That means hidden tests, formal equivalence, synthesis results, and graders that can't be gamed. I'm also interested in how tool feedback and reinforcement learning help close the gap.</p>
+        <p><strong>AI for chip design.</strong> Language models can write Verilog that compiles and passes a few tests, yet is still wrong. I'm interested in how we measure that gap honestly. That means hidden tests, formal equivalence, synthesis results, and graders that are hard to game. I'm also interested in whether tool feedback and reinforcement learning can close the gap.</p>
         <p><strong>Verification and correctness.</strong> Most of the risk in hardware sits in what nobody tested. I like methods that cover more than the testbench author imagined: assertions, coverage, and formal checks against a reference.</p>
         <p><strong>Reliable hardware.</strong> My Ph.D. was on soft errors in nanoscale CMOS, and I still care about how hardware fails, and how to detect it, tolerate it, and debug it in the field.</p>
         <p><strong>Hardware for machine learning.</strong> As a researcher I worked on in-memory computing, ferroelectric embedded memory, and analog hardware for neural networks. I've also run fixed-point neural-network models on FPGAs in real products.</p>
@@ -82,11 +82,11 @@
         <div class="pipe" role="group" aria-label="Grading steps: compile, then lint, hidden tests, formal equivalence, and synthesis in parallel">
           <span>compile</span><i></i><div class="par"><span>lint</span><span>hidden tests</span><span>formal equivalence</span><span>synthesis</span></div>
         </div>
-        <p>Each attempt is compiled first, then checked four ways in parallel, usually in one to two seconds. A design is accepted only if it passes all hidden tests, is formally equivalent to the reference, and synthesizes without latches. The grader also rejects common reward hacks, like ending the simulation early or reading files.</p>
+        <p>Each attempt is compiled first, then checked four ways in parallel. Most designs take a few seconds, while a proof for the router can take minutes. A design is accepted only if it passes all hidden tests, synthesizes without latches, and matches the reference in a formal check. That check covers every input for combinational designs and the first 4 to 48 cycles for sequential ones. The dual-clock FIFO has no formal check yet. The grader also rejects known reward hacks, like ending the simulation early or showing each tool a different design.</p>
         <div class="result">
-          <div class="figure"><span class="num">17<small>/19</small></span><span class="cap">failed first attempts fixed with tool feedback</span></div>
-          <div class="figure"><span class="num">8<small>/19</small></span><span class="cap">fixed by simply retrying</span></div>
-          <p class="result-note">From 162 paired episodes with Claude Sonnet 5.5 and Haiku 5.5, November 2026. Feedback won 10 of the 11 cases where the two approaches disagreed, all on the router. Before trusting any of this, I audited the grader itself. In the first run, 14 of the 16 rejected first attempts were blocked by a synthesis parser on code that the simulator and linter accepted. In all, I found and fixed eight classes of grader problems.</p>
+          <div class="figure"><span class="num">58<small>/524</small></span><span class="cap">saved designs that earlier graders rejected and the corrected grader accepts</span></div>
+          <div class="figure"><span class="num">0</span><span class="cap">went from accepted to rejected</span></div>
+          <p class="result-note">I audited the grader, then used it to grade every saved design and repair attempt again in December 2026. The 58 had been stopped by a tool's parser or by a memory or time limit, not by a design bug. The audit also changed my own first result. Tool feedback had looked far better than plain retries, fixing 17 of 19 failed first attempts against 8. After the regrade it is 11 of 11 against 8 of 11, too few cases to call a winner. <a href="https://github.com/iiamramiin/rtlgym/blob/main/results/grader-11-regrade.md">Read the regrade report</a>.</p>
         </div>
         <p><a class="button" href="https://github.com/iiamramiin/rtlgym">View on GitHub</a></p>
       </section>
