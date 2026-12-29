@@ -84,7 +84,7 @@
         </div>
         <p>Each attempt is compiled first, then checked four ways in parallel. Most designs take a few seconds, while a proof for the router can take minutes. A design is accepted only if it passes all hidden tests, synthesizes without latches, and matches the reference in a formal check. That check covers every input for combinational designs and the first 4 to 48 cycles for sequential ones. The dual-clock FIFO has no formal check yet. The grader also rejects known reward hacks, like ending the simulation early or showing each tool a different design.</p>
         <div class="result">
-          <div class="figure"><span class="num">58<small>/524</small></span><span class="cap">saved designs that earlier graders rejected and the corrected grader accepts</span></div>
+          <div class="figure"><span class="num">58<small>/524</small></span><span class="cap">good designs my old grader had wrongly rejected</span></div>
           <div class="figure"><span class="num">0</span><span class="cap">went from accepted to rejected</span></div>
           <p class="result-note">I audited the grader, then used it to grade every saved design and repair attempt again in December 2026. The 58 had been stopped by a tool's parser or by a memory or time limit, not by a design bug. The audit also changed my own first result. Tool feedback had looked far better than plain retries, fixing 17 of 19 failed first attempts against 8. After the regrade it is 11 of 11 against 8 of 11, too few cases to call a winner. <a href="https://github.com/iiamramiin/rtlgym/blob/main/results/grader-11-regrade.md">Read the regrade report</a>.</p>
         </div>
