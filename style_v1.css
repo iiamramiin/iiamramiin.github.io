@@ -141,7 +141,7 @@ footer { color: var(--muted); font-size: 14px; border-top: 1px solid var(--line)
   .k { display: none; }
   .topbar-inner { flex-wrap: wrap; height: auto; padding-block: 10px; gap: 4px; }
   nav { display: flex; justify-content: space-between; width: 100%; }
-  nav a { margin-left: 0; font-size: clamp(12px, 3.6vw, 14px); padding-block: 6px; }
+  nav a { margin-left: 0; font-size: clamp(12px, 3.3vw, 14px); padding-block: 6px; }
   section { scroll-margin-top: 104px; }
   .lead { font-size: 25px; }
   .exp-grid, .result { grid-template-columns: 1fr; }
@@ -149,4 +149,6 @@ footer { color: var(--muted); font-size: 14px; border-top: 1px solid var(--line)
   .pipe i { width: 1px; height: 14px; margin-left: 28px; }
   .pipe i::after { right: -3px; top: auto; bottom: 0; border-top: 5px solid var(--muted); border-left: 3.5px solid transparent; border-right: 3.5px solid transparent; border-bottom: 0; }
 }
+/* On very narrow phones, drop the first link so the others have room. */
+@media (max-width: 350px) { nav a[href="#now"] { display: none; } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
